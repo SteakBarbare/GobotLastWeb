@@ -43,6 +43,7 @@ services:
       retries: 5
     networks:
       - dock-db-test
+
 volumes:
   db-data:
 

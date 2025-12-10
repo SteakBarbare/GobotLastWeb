@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/SteakBarbare/GobotLastWeb/config"
+	"github.com/SteakBarbare/GobotLastWeb/handlers"
 	"github.com/bwmarrin/discordgo"
 )
 
@@ -51,5 +52,11 @@ func messageHandler(s *discordgo.Session, m *discordgo.MessageCreate) {
 	}
 	if m.Content == config.BotPrefix+"cc" {
 		_, _ = s.ChannelMessageSend(m.ChannelID, "sv ?")
+	}
+
+	if m.Content == "Nique" {
+		handlers.SaveMessage(m)
+		_, _ = s.ChannelMessageSend(m.ChannelID, "Nique enregistré")
+
 	}
 }
